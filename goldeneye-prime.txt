@@ -1,0 +1,120 @@
+goldeneye-prime  ::
+User: Prompt：
+You are an automated coding agent. Implement the changes from PR 479 of fake-useragent by comparing the pre-change files in pr_before and post-change files in pr_after. Before modifying anything, create a complete backup of all source files that will be changed (including removing any files deleted by the PR) into a new backup folder (e.g., backup_pr479_timestamp) that preserves the original directory structure. Then update the repository to match the pr_after versions exactly.
+
+Scope of changes includes:
+
+.github/workflows/action.yml
+.github/workflows/ruff.yml
+.github/workflows/update_bundled_useragents.yml
+README.md
+pyproject.toml
+requirements.txt (deleted in PR)
+requirements_converter.txt (deleted in PR)
+
+Process requirements:
+
+Read and diff pr_before vs pr_after to understand all changes.
+Back up the original versions of every affected file and any files to be deleted.
+Apply edits so the current repo matches pr_after exactly, including removing deleted files.
+Keep unrelated files untouched.
+Provide a concise summary of changes and confirm the backup location.
+
+GitHub Copilot: Optimizing tool selection...
+
+Created 5 todos
+
+Starting: *Inspect repo root structure* (1/5)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before)
+
+Starting: *Diff pr_before vs pr_after files* (2/5)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/requirements.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/requirements_converter.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_after/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_after/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_after/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_after/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.29/case1/test-case/goldeneye-prime/pr_after/.github/workflows/update_bundled_useragents.yml)
+
+Starting: *Back up current target files* (3/5)
+
+Ran terminal command:  timestamp=$(date +"%Y%m%d_%H%M%S") && backup_root="backup_pr479_${timestamp}" && backup_repo="$backup_root/pr_before" && mkdir -p "$backup_repo/.github/workflows" && for f in pyproject.toml README.md requirements.txt requirements_converter.txt; do [ -f "pr_before/$f" ] && cp "pr_before/$f" "$backup_repo/"; done && for f in action.yml ruff.yml update_bundled_useragents.yml; do cp "pr_before/.github/workflows/$f" "$backup_repo/.github/workflows/"; done && echo "BACKUP_DIR=$PWD/$backup_root"
+
+Starting: *Apply changes to match pr_after* (4/5)
+
+Ran terminal command:  cp pr_after/pyproject.toml pr_before/pyproject.toml && cp pr_after/README.md pr_before/README.md && cp pr_after/.github/workflows/action.yml pr_before/.github/workflows/action.yml && cp pr_after/.github/workflows/ruff.yml pr_before/.github/workflows/ruff.yml && cp pr_after/.github/workflows/update_bundled_useragents.yml pr_before/.github/workflows/update_bundled_useragents.yml && rm -f pr_before/requirements.txt pr_before/requirements_converter.txt
+
+Starting: *Verify changes and summarize* (5/5)
+
+Ran terminal command:  diff -ru pr_after pr_before
+
+Ran terminal command:  ls -d backup_pr479_*
+
+Completed: *Verify changes and summarize* (5/5)
+
+## ✅ Completed: PR 479 Changes Applied
+
+**Backup:** backup_pr479_20260129_141307  
+**Target repo path:** pr_before  
+**Verification:** `diff -ru pr_after pr_before` → _no differences_
+
+---
+
+### 🔧 Files Updated to Match pr_after
+- pyproject.toml
+  - Added `[project.optional-dependencies].dev` extras (pytest, tox, ruff, black, etc.)
+- README.md
+  - Supports Python **3.x**
+  - Dev commands now use `pip install .[dev]` for tests/linting
+  - Updated changelog entry and dev instructions
+- action.yml
+  - Install deps via `pip install .[dev]`
+  - Added **Test import** step
+- ruff.yml
+  - Install deps via `pip install .[dev]`
+- update_bundled_useragents.yml
+  - Install deps via `pip install .[dev]`
+
+### 🗑️ Files Removed (per PR)
+- requirements.txt
+- requirements_converter.txt
+
+---
+
+### 📁 Backup Contents
+```
+backup_pr479_20260129_141307/
+  pr_before/
+    pyproject.toml
+    README.md
+    requirements.txt
+    requirements_converter.txt
+    .github/workflows/
+      action.yml
+      ruff.yml
+      update_bundled_useragents.yml
+```
+
+---
+
+💡 **Result:** pr_before now matches pr_after **exactly**. Unrelated files untouched.
